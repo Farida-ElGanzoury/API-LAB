@@ -1,0 +1,40 @@
+### Test file for "REST Client" extension (click "Send Request" above each one)
+@base = http://localhost:3000
+
+### Read all posts
+GET {{base}}/posts
+
+### Read one post
+GET {{base}}/posts/1
+
+### Upload a post
+POST {{base}}/posts
+Content-Type: application/json
+
+{
+  "author": "farida",
+  "content": "My second post"
+}
+
+### Edit a post
+PUT {{base}}/posts/1
+Content-Type: application/json
+
+{
+  "content": "Edited content"
+}
+
+### Add a comment to a post
+POST {{base}}/posts/1/comments
+Content-Type: application/json
+
+{
+  "author": "mina",
+  "content": "Nice post!"
+}
+
+### Read post comments
+GET {{base}}/posts/1/comments
+
+### Delete a post
+DELETE {{base}}/posts/2
